@@ -29,6 +29,18 @@ The font files were generated using the following procedure:
 * Change font name with: Element > Font Info...;
 * Export the file with: File > Generate fonts ... > PS Type 1 (Binary).
 
+### Glyph naming
+
+FreeFont ships three glyphs under pre-AGL names. After generating the 12 text fonts, rename them in the encoding vector and the CharStrings dictionary of the `.pfb`, and in the `N` and `KPX` records of the `.afm`, so that `/Encoding /WinAnsiEncoding` resolves codes 181, 183 and 223:
+
+| FreeFont name | AGL name | WinAnsi code |
+| --- | --- | --- |
+| `ssharp` | `germandbls` | 223 |
+| `micro` | `mu` | 181 |
+| `middot` | `periodcentered` | 183 |
+
+`PDFASymbol.pfb` and `PDFAZapfDingbats.pfb` are excluded: they declare FontSpecific encoding and are consumed through their built-in encoding.
+
 ### Processed files
 ```
 * FreeMono.ttf             => PDFACourier.pfb
