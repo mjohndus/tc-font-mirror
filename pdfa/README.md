@@ -1,74 +1,37 @@
-# tc-font-pdfa
+# PDF/A Core Fonts
+*Type1 core fonts for PDF/A*
 
-> Type1 core fonts for PDF/A workflows.
+* **category**    Fonts
+* **author**      Nicola Asuni <info@tecnick.com>
+* **license**     https://www.gnu.org/licenses/gpl-3.0.en.html GNU-GPL v3 (see LICENSE)
+* **link**        https://github.com/tecnickcom/tc-font-pdfa
 
-[![License](https://img.shields.io/badge/license-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
+## Description
 
-[![Sponsor on GitHub](https://img.shields.io/badge/sponsor-github-EA4AAA.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/tecnickcom)
+This project contains 14 Type 1 PDF core fonts derived from the GNU FreeFont fonts (http://www.gnu.org/software/freefont/).
 
-> 💖 Part of the [tc-lib-pdf / TCPDF](https://github.com/tecnickcom/tc-lib-pdf) ecosystem (100M+ installs). [Sponsor its maintenance →](https://github.com/sponsors/tecnickcom)
+The purpose of these fonts is to be able to embedd PDF Core fonts when using the PDF/A mode.
 
----
+The original Unicode fonts can be downloaded from: https://ftp.gnu.org/gnu/freefont/freefont-ttf-20120503.zip
 
-## Overview
+For additional information, please check the GNU FreeFont website: http://www.gnu.org/software/freefont/
 
-`tc-font-pdfa` contains 14 Type1 PDF core font files generated from GNU FreeFont to support PDF/A-compatible embedding scenarios.
+## Changes
 
-This package targets compliance-oriented workflows where predictable, embeddable base fonts are required for archival documents. By shipping generated assets in a dedicated repository, PDF toolchains can keep runtime dependencies lightweight while preserving consistent rendering across platforms.
+The font files were generated using the following procedure:
 
----
-
-## Features
-
-### Core Font Set
-- Courier, Helvetica, Times (regular/bold/italic variants)
-- Symbol and ZapfDingbats support
-- Binary Type1 (`.pfb`) and metrics (`.afm`) assets
-
-### PDF/A-Oriented Distribution
-- Deterministic file naming for automation
-- Suitable for embedding in PDF/A production pipelines
-- Includes conversion notes and provenance details
-
----
-
-## Requirements
-
-- No runtime PHP requirements
-- A PDF engine or conversion tool that consumes Type1 assets
-
----
-
-## Installation
-
-Install with Composer to make assets available in vendor paths:
-
-```bash
-composer require font/pdfa
-```
-
----
-
-## Quick Start
-
-Use files from the `pfb/` and `afm/` directories in your PDF/font import workflow.
-
-```text
-afm/
-pfb/
-```
-
----
-
-## Development
-
-This project is asset-centric. Typical contributions include regenerating fonts, validating metadata, and documenting conversion steps.
+* Open the font using FontForge (http://fontforge.sourceforge.net/);
+* From the menu select: Encoding > Reencode > Windows Latin ("ANSI") (or "Symbol" for the Symbol font, or load custom ZapfDingbats.enc);
+* Select first 255 characters;
+* Invert selection with: Edit > Select > Invert selection [CTRL+ESC];
+* Remove glyps with: Encoding > Detach & Remove Glyphs...;
+* Remove unused slots with: Encoding > Remove Unused Slots;
+* Change font name with: Element > Font Info...;
+* Export the file with: File > Generate fonts ... > PS Type 1 (Binary).
 
 ### Glyph naming
 
-Glyph names in the `.pfb` encoding vectors and CharStrings dictionaries, and in the `.afm` metrics, follow the Adobe Glyph List, so that `/Encoding /WinAnsiEncoding` resolves every code the fonts define.
-
-GNU FreeFont uses three pre-AGL names. Regenerating any of the 12 text fonts requires renaming them in the encoding vector and the CharStrings dictionary of the `.pfb`, and in the `N` and `KPX` records of the `.afm`:
+FreeFont ships three glyphs under pre-AGL names. After generating the 12 text fonts, rename them in the encoding vector and the CharStrings dictionary of the `.pfb`, and in the `N` and `KPX` records of the `.afm`, so that `/Encoding /WinAnsiEncoding` resolves codes 181, 183 and 223:
 
 | FreeFont name | AGL name | WinAnsi code |
 | --- | --- | --- |
@@ -76,21 +39,53 @@ GNU FreeFont uses three pre-AGL names. Regenerating any of the 12 text fonts req
 | `micro` | `mu` | 181 |
 | `middot` | `periodcentered` | 183 |
 
-`PDFASymbol` and `PDFAZapfDingbats` are excluded: they declare FontSpecific encoding and are consumed through their built-in encoding.
+`PDFASymbol.pfb` and `PDFAZapfDingbats.pfb` are excluded: they declare FontSpecific encoding and are consumed through their built-in encoding.
+
+The `/FontName` of each file must match its file name. `PDFAHelveticaBold.pfb` is the one that has been generated without that step, leaving the regular and the bold face sharing a `/BaseFont` name.
 
 ### Symbol coverage
 
-`PDFASymbol` carries the Adobe Symbol extensible delimiter pieces at codes 230-239, 244 and
-246-254, taken from FreeSerif at U+239B-U+23AE, plus `Euro` at 160. FontForge's built-in Symbol
-re-encoding does not reach that block, so a regeneration has to add them explicitly.
+FontForge's built-in Symbol re-encoding does not reach the Miscellaneous Technical block, so the extensible delimiter pieces are dropped. `PDFASymbol` must additionally carry these codes, taken from FreeSerif at the listed codepoints:
 
-Codes 226-228 (`registersans`, `copyrightsans`, `trademarksans`) reuse the regular `®`, `©` and `™`
-outlines, since FreeSerif has no sans-serif variants. Codes 96 `radicalex`, 189 `arrowvertex` and
-190 `arrowhorizex` stay unencoded: they are Adobe private use area glyphs with no FreeSerif
-equivalent.
+| Codes | Adobe Symbol glyphs | Source |
+| --- | --- | --- |
+| 230-239, 246-254 | paren, bracket and brace top/extension/bottom pieces | U+239B-U+23AD |
+| 244 | `integralex` | U+23AE |
+| 160 | `Euro` | U+20AC |
+| 226-228 | `registersans`, `copyrightsans`, `trademarksans` | reused from U+00AE, U+00A9, U+2122 |
 
----
+Codes 226 to 228 are a deliberate substitution: FreeSerif has no sans-serif variants of those marks, so the regular ones stand in.
 
-## Packaging
+Codes 96 `radicalex`, 189 `arrowvertex` and 190 `arrowhorizex` remain unencoded. They live in the Adobe private use area (U+F8E5-U+F8E7) and FreeSerif provides no equivalent.
 
-Distributed as source assets via Git and Composer.
+The nine glyphs that FreeSerif names after itself must also be renamed to the Adobe Symbol names, so that the emitted `/Differences` array resolves codes 39, 74, 118, 161, 192, 210, 211, 212 and 224:
+
+| FreeSerif name | Adobe Symbol name | Code |
+| --- | --- | --- |
+| `ownersmall` | `suchthat` | 39 |
+| `thetasymbolgreek` | `theta1` | 74 |
+| `omegapi` | `omega1` | 118 |
+| `Upsilonhook` | `Upsilon1` | 161 |
+| `alephmath` | `aleph` | 192 |
+| `registered` | `registerserif` | 210 |
+| `copyright` | `copyrightserif` | 211 |
+| `trademark` | `trademarkserif` | 212 |
+| `uni22C4` | `lozenge` | 224 |
+
+### Processed files
+```
+* FreeMono.ttf             => PDFACourier.pfb
+* FreeMonoBold.ttf         => PDFACourierBold.pfb
+* FreeMonoBoldOblique.ttf  => PDFACourierBoldOblique.pfb
+* FreeMonoOblique.ttf      => PDFACourierOblique.pfb
+* FreeSans.ttf             => PDFAHelvetica.pfb
+* FreeSansBold.ttf         => PDFAHelveticaBold.pfb
+* FreeSansBoldOblique.ttf  => PDFAHelveticaBoldOblique.pfb
+* FreeSansOblique.ttf      => PDFAHelveticaOblique.pfb
+* FreeSerif.ttf            => PDFATimes.pfb
+* FreeSerifBold.ttf        => PDFATimesBold.pfb
+* FreeSerifBoldItalic.ttf  => PDFATimesBoldItalic.pfb
+* FreeSerifItalic.ttf      => PDFATimesItalic.pfb
+* FreeSerif.ttf            => PDFASymbol.pfb
+* FreeSerif.ttf            => PDFAZapfDingbats.pfb
+```
