@@ -30,8 +30,27 @@ The repository exists to make font asset delivery deterministic: downstream libr
 
 ### Repository Layout
 - Organized by family (`core`, `pdfa`, `freefont`, `dejavu`, `unifont`, `cid0`)
+- Each family directory has a non-empty `LICENSE` file with the licence text
+- An optional `NOTICE` file holds copyright lines, the licence grant and any exception that is not part of `LICENSE`
 - Designed for tooling and packaging pipelines
 - No runtime PHP code or autoload layer
+
+---
+
+## Licensing
+
+Each family keeps the terms of its source. Read `NOTICE` (when present) together with `LICENSE`.
+
+| Family | Source | SPDX expression | Terms |
+|---|---|---|---|
+| `core` | Adobe Core14 AFM files | `APAFML` | `LICENSE` |
+| `pdfa` | tc-font-pdfa (derived from GNU FreeFont) | `GPL-3.0-or-later WITH Font-exception-2.0` | `NOTICE`, `LICENSE` |
+| `freefont` | GNU FreeFont | `GPL-3.0-or-later WITH Font-exception-2.0` | `NOTICE`, `LICENSE` |
+| `dejavu` | DejaVu Fonts | `Bitstream-Vera AND LicenseRef-Arev AND LicenseRef-AMSFonts AND LicenseRef-Public-Domain` | `LICENSE` |
+| `unifont` | GNU Unifont | `(GPL-2.0-or-later WITH Font-exception-2.0 OR OFL-1.1) AND LicenseRef-Public-Domain` | `LICENSE` |
+| `cid0` | GNU Unifont | `GPL-2.0-or-later WITH Font-exception-2.0` | `LICENSE` |
+
+`LicenseRef-AMSFonts` covers the Euler Fraktur glyphs in `dejavu/ttf/DejaVuMathTeXGyre.ttf`. `LicenseRef-Public-Domain` covers the DejaVu changes, the TeX Gyre math extensions in `dejavu/ttf/DejaVuMathTeXGyre.ttf`, and the jiskan16 glyphs compiled into `unifont/unifont_jp.ttf`.
 
 ---
 
@@ -70,7 +89,10 @@ tc-font-mirror/
 
 ```bash
 make help
+make check
 ```
+
+`make check` fails when a family directory has a missing or empty `LICENSE` file.
 
 This repository is asset-focused, so development usually means updating sources, validating licensing, and tagging releases.
 

@@ -3,7 +3,7 @@
 
 * **category**    Fonts
 * **author**      Nicola Asuni <info@tecnick.com>
-* **license**     https://www.gnu.org/licenses/gpl-3.0.en.html GNU-GPL v3 (see LICENSE)
+* **license**     GPL-3.0-or-later WITH Font-exception-2.0 (see NOTICE and LICENSE)
 * **link**        https://github.com/tecnickcom/tc-font-pdfa
 
 ## Description
@@ -15,6 +15,13 @@ The purpose of these fonts is to be able to embedd PDF Core fonts when using the
 The original Unicode fonts can be downloaded from: https://ftp.gnu.org/gnu/freefont/freefont-ttf-20120503.zip
 
 For additional information, please check the GNU FreeFont website: http://www.gnu.org/software/freefont/
+
+## License
+
+The fonts are distributed under the GNU General Public License version 3 or later, with the GNU FreeFont font embedding exception extended to them.
+
+- `NOTICE`: copyright lines, licence grant and font embedding exception.
+- `LICENSE`: full text of the GNU General Public License version 3.
 
 ## Changes
 
